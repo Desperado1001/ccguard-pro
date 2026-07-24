@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Lesson 1: Understanding the Project Flow</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<h1>Lesson 1: 理解项目运行流程</h1>
+
+<p>你不是在看"一堆文件"，你是在看一个<strong>从输入到输出</strong>的流水线。理解这一条线，剩下的只是细节。</p>
+
+<h2>1. ccguard 解决什么问题？</h2>
+
+<p>你买了好几个 AI 写代码的订阅：Codex Plus、OpenCode Go、GLM Code Plan。每个订阅的额度规则不同：有的按 5 小时窗口、有的按周、有的按月、有的按剩余金额。你想一眼看清：</p>
+
+<ul>
+<li><strong>还剩多少额度？</strong></li>
+<li><strong>刚才那次对话理论上烧了多少钱？</strong></li>
+</ul>
+
+<p class="aside">
+ccguard 的核心设计叫<span class="term">双轨</span>：两条数字线永远不混在一起。
+</p>
+
+<h2>2. 两条轨道（这是最重要的概念）</h2>
+
+<table>
+<thead>
+<tr><th>轨道</th><th>数据来源</th><th>告诉你什么</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>订阅额度</strong></td><td>Codex API / GLM API / 你手动填</td><td>还剩 80%，还剩 5 小时</td></tr>
+<tr><td><strong>影子价</strong></td><td>token × 模型单价</td><td>这次会话理论上值 12 美分</td></tr>
+</tbody>
+</table>
+
+<p class="aside">
+影子价不是真扣的钱。它只是让你心里有数。两条轨道不混在一起，是为了防止"我花了 12 美分 = 我用了 12% 订阅"这种错误直觉。
+</p>
+
+<h2>3. 一条命令的旅程：<code>ccguard status</code></h2>
+
+<div class="flow-step">
+  <span class="flow-num">1</span>
+  <span>你输入 <code>ccguard status</code></span>
+</div>
+<div class="flow-step">
+  <span class="flow-num">2</span>
+  <span>CLI 入口 <code>src/index.ts</code> 找到 status 命令</span>
+</div>
+<div class="flow-step">
+  <span class="flow-num">3</span>
+  <span>status 命令读取你的配置 <code>~/.ccguard/config.yaml</code></span>
+</div>
+<div class="flow-step">
+  <span class="flow-num">4</span>
+  <span>根据配置，启动对应的 <code>collectors</code>（采集器）</span>
+</div>
+<div class="flow-step">
+  <span class="flow-num">5</span>
+  <span>采集器去抓 Codex API / GLM API / 本地文件</span>
+</div>
+<div class="flow-step">
+  <span class="flow-num">6</span>
+  <span>所有数据汇总到 <code>engine/aggregator.ts</code>（核心大脑）</span>
+</div>
+<div class="flow-step">
+  <span class="flow-num">7</span>
+  <span>Aggregator 输出双轨视图，status 命令打印成表格</span>
+</div>
+
+<h2>4. 你现在应该看的文件顺序</h2>
+
+<p>不要随机打开文件。按这个顺序，每次只看一个：</p>
+
+<ol>
+<li><code>docs/design.md</code> — 整个项目长什么样（不用读完，看 1-3 节即可）</li>
+<li><code>docs/adr/0001-dual-track-shadow-pricing.md</code> — 双轨这个最重要的设计决定</li>
+<li><code>CONTEXT.md</code> — 术语表，防止你看到"plan"不知道是"计划"还是"订阅套餐"</li>
+<li><code>.hermes/plans/2026-07-24_113400-ccguard-phase-1.md</code> — 代码要怎么一步步写出来</li>
+<li><code>src/collectors/types.ts</code> — 采集器输入输出长什么样</li>
+<li><code>src/engine/aggregator.ts</code> — 核心汇总逻辑</li>
+</ol>
+
+<h2>5. 下一步</h2>
+
+<p>这节课只帮你建立地图。下一节课会带你读一行真实代码，解释为什么这个文件要这样设计。</p>
+
+<p class="aside">
+<strong>推荐你先读：</strong> <a href="../reference/glossary.md">Reference: Glossary</a>
+</p>
+
+<p>有任何词看不懂，随时问我。我是你的老师，不是搜索引擎。</p>
+
+</body>
+</html>

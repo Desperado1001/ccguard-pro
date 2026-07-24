@@ -96,7 +96,7 @@ Changelog v1 → v1.1:
 |---|---|---|---|
 | **Codex Plus** | `codex app-server --stdio` → `account/rateLimits/read`（自动） | 5h% + 周% + credit 余额 | `official_api` |
 | **Codex 会话** | ccusage `codex` 汇总 + 自写 JSONL turn reader（抄开源参考） | turn 级 token+tools | |
-| **OpenCode** | ccusage `opencode` → session 汇总 | session 级 | `user` |
+|| **OpenCode** | 官网控制台 cookie scraping → `dashboard_scraping` | session 汇总 + 5h/周/月 额度% |
 | **Claude Code** | ccusage `claude` → session 汇总 | session 级 | n/a（绑定 GLM）|
 | **GLM Code Plan** | `GET open.bigmodel.cn/api/monitor/usage/quota/limit`（自动） | 5h% + 周% + 套餐 | `official_api` |
 | **Kimi** | API 已确认；v1 手填壳，v1.x 接自动 | 余额+limit | `user` → `official_api` |
@@ -327,9 +327,9 @@ providers:
   opencode:
     go:
       name: "OpenCode Go"
-      source: "user"
-      verified: false
-      notes: "无公开配额 API；用户手填"
+      source: "dashboard_scraping"
+      verified: true
+      notes: "控制台 workspace 页面 cookie scraping；需 auth cookie + workspaceId；页面结构变更可能失效"
 ```
 
 ---
@@ -338,8 +338,8 @@ providers:
 
 | # | 项目 | 状态 |
 |---|---|---|
-| 1 | OpenCode Go 额度端点 | **无公开 API**，v1 全手填 |
-| 2 | DeepSeek 用量窗口/分模型 API | Bearer 被拒，仅浏览器 cookies |
+| 1 | OpenCode Go 额度端点 | 采用控制台 cookie scraping；需 workspaceId + auth cookie；页面变更会失效 |
+| 10 | OpenCode Go cookie 过期 | 被重定向到 `auth.opencode.ai` 时提示用户重新复制 cookie |
 | 3 | Kimi Coding Plan API | 端点已确认，v1 手填壳，v1.x 接自动 |
 | 4 | GLM monitor API 稳定性 | 已验证（多项目），格式可能变 |
 | 5 | OpenCode v1.14+ SQLite 格式 | ccusage 未适配；v1.5 自读或等上游 |
@@ -361,7 +361,7 @@ providers:
 - [ ] Collector: ccusage JSON 管道（Codex + OpenCode + Claude 聚合）
 - [ ] Turn reader: Codex JSONL（抄开源参考）
 - [ ] `ccguard status` — 双轨强隔离视图
-- [ ] `ccguard calibrate` — OpenCode Go 手填
+- [ ] `ccguard calibrate` — OpenCode Go / 中转 fallback 手填（cookie 失效时）
 - [ ] `ccguard plan bind` — Claude→GLM 绑定
 - [ ] Exchange rate: auto-fetch + cache + manual
 - [ ] `ccguard session <id>` — turn 级解剖

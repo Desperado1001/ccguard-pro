@@ -62,7 +62,7 @@ ccguard doctor                  # diagnose pipeline state
 |---|---|---|
 | **Codex Plus** | `codex app-server --stdio` JSON-RPC → `official_api` | 5h% + weekly% + credit balance |
 | **GLM Code Plan** | Official monitor API → `official_api` | 5h% + weekly% + tier |
-| **OpenCode Go** | `ccusage` aggregation (source binding) + `user` manual calibration | session-level |
+|| **OpenCode Go** | Official dashboard cookie scraping → `dashboard_scraping` | session summary + 5h/weekly/monthly quota % |
 | **Claude Code** | `ccusage` aggregation (source binding to GLM or standalone plan) | session-level |
 | **Kimi / DeepSeek** | Balance API (usage window TBD) | balance only |
 

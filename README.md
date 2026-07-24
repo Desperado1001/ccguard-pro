@@ -66,7 +66,7 @@ ccguard doctor                  # 诊断管道状态
 |---|---|---|
 | **Codex Plus** | `codex app-server --stdio` JSON-RPC → `official_api` | 5h% + 周% + credit 余额 |
 || **GLM Code Plan** | 官方 monitor API → `official_api` | 5h% + 周% + 套餐 |
-|| **OpenCode Go** | `ccusage` 聚合（source binding）+ `user` 手填校准 | session 级 |
+|| **OpenCode Go** | 官网控制台 cookie scraping → `dashboard_scraping` | session 汇总 + 5h/周/月 额度% |
 || **Claude Code** | `ccusage` 聚合（source binding 到 GLM 或独立 plan）| session 级 |
 || **Kimi / DeepSeek** | 余额 API（用量窗口待确认）| 余额 |
 
